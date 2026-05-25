@@ -1,0 +1,62 @@
+{
+  "skill": "linkedin-mini-post-comments",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I already posted today but a top creator in my niche just dropped a post that I have a LOT to say about. I want to leave a really substantial comment.",
+      "expected_behavior": "Call linkedin-mini-post-comments. Confirm this is a high-value post worth the extra investment. Help user select formula based on what they have to share: if they have a relevant story + tips → Story + Value. If they have tips + want engagement → Value + Question. Emphasize powerful bookends and natural flow between components.",
+      "notes": "Classic mini-post trigger: posting quota reached, high-value post, substantive insight to share."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "I want my comment to function like a full post. I have a personal story about this topic and actionable tips. How do I combine them?",
+      "expected_behavior": "Call linkedin-mini-post-comments. Recommend Story + Value formula. Walk through structure: hook opener (from hook-crafting) → personal story (from story-comments) → actionable list (from value-adding comments). Powerful bookends: strong hook open, strong insight close.",
+      "notes": "User explicitly wants to combine story and value into a post-like comment."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "I've been mastering individual comment types (stories, hooks, value-adds) for a few months. What's the next level?",
+      "expected_behavior": "Call linkedin-mini-post-comments. This is the progression: individual archetype mastery → composition. Mini-posts are the endgame. Present the 11 combination formulas and the 50× visibility framing.",
+      "notes": "User at the right stage for mini-post skill — has mastered prerequisites."
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "I want to test a content idea before turning it into a full LinkedIn post. Can I use comments for that?",
+      "expected_behavior": "Call linkedin-mini-post-comments. Frame mini-post comments as low-risk content experiments. If the mini-post gets engagement, the idea is post-worthy. Recommend the formula that matches the test content.",
+      "notes": "Content testing use case."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "I'm new to LinkedIn commenting. What's the easiest type of comment to start with?",
+      "expected_behavior": "Do NOT call linkedin-mini-post-comments. The user explicitly says they're a beginner. Mini-posts are 'the most difficult (yet result-yielding) comment type.' Redirect to one-liners, question-comments, or comment-strategy for entry-level archetypes.",
+      "notes": "Bait: beginner asking for comment type recommendation. Mini-posts are explicitly the hardest, not the easiest."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "I have 2 minutes to leave a comment before my next meeting. What should I write?",
+      "expected_behavior": "Do NOT call linkedin-mini-post-comments. Mini-posts are explicitly 'time-consuming.' With 2 minutes, recommend a one-liner or two-liner. Mini-posts require crafting multiple components — not feasible in 2 minutes.",
+      "notes": "Bait: time-constrained scenario. Mini-posts are high-investment."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I want to write a mini-post on a post from a creator with a smaller following. Is it worth the investment?",
+      "expected_behavior": "Call linkedin-mini-post-comments but flag the ROI question. Mini-posts earn returns through the post author's audience. On smaller accounts, the visibility multiplier is smaller. However, the relationship-building value may be higher (smaller creators notice and appreciate substantive engagement more). Recommend assessing: is this person in your 3-category engagement list? If yes, the relationship value justifies the effort.",
+      "notes": "Boundary: ROI calculation on smaller accounts. The 50× visibility claim weakens, but relationship value may compensate."
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "My mini-post comment on a creator's post ended up being longer than their actual post. Is that okay?",
+      "expected_behavior": "Call linkedin-mini-post-comments but flag the hijacking risk. A comment longer than the original post can feel like you're using their platform for your content. Recommend: if your mini-post is longer, add a self-aware line acknowledging it ('Apologies for the essay — this topic really resonated'). Or split into two: a shorter mini-post + a follow-up comment. The substance is good, but the social dynamics of out-writing the author matter.",
+      "notes": "Boundary: comment length exceeding post length. Social dynamics may override content quality."
+    }
+  ]
+}

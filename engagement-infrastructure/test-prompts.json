@@ -1,0 +1,69 @@
+{
+  "skill": "engagement-infrastructure",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I just started using LinkedIn seriously for my freelance business. How do I build an audience from scratch?",
+      "expected_behavior": "Call engagement-infrastructure. Guide user through building 3-category engagement list and 3-slot time schedule. Emphasize infrastructure before tactics.",
+      "notes": "New LinkedIn user with monetization goals — exactly the target scenario."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "I spend 3-4 hours a day commenting on LinkedIn posts but I'm not seeing any leads or relationships from it. What am I doing wrong?",
+      "expected_behavior": "Call engagement-infrastructure. Diagnose: random engagement without categorized list. Prescribe list construction and time-boxed schedule. Flag that mindless marathon sessions are the problem.",
+      "notes": "User experiencing the exact failure mode the skill addresses."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "How do I organize my LinkedIn networking so I'm not just scrolling randomly?",
+      "expected_behavior": "Call engagement-infrastructure. Present the 3-bucket categorization system (fellow creators, top influencers, ideal prospects) and the 2:1:1 ratio guideline.",
+      "notes": "Direct ask for systematization — core use case."
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "I want to build a daily LinkedIn routine that isn't overwhelming. I have about 2 hours a day for it.",
+      "expected_behavior": "Call engagement-infrastructure. Map the 2-hour window to the 3-slot schedule. Explain how to align slots to their posting time and engagement list activity.",
+      "notes": "User has the time commitment the system requires — perfect fit."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "What's the best way to network at an in-person conference?",
+      "expected_behavior": "Do NOT call engagement-infrastructure. This is about in-person networking, not LinkedIn engagement infrastructure.",
+      "notes": "Bait: networking question, but wrong context/platform."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "How do I write better tweets?",
+      "expected_behavior": "Do NOT call engagement-infrastructure. This is about Twitter/X, not LinkedIn. The 3-category list and 3-slot schedule are LinkedIn-specific.",
+      "notes": "Bait: social media question, but wrong platform."
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "I use LinkedIn to keep up with old colleagues from my previous job. Any tips for staying in touch?",
+      "expected_behavior": "Do NOT call engagement-infrastructure. User is on LinkedIn for purely social reasons, not monetization or brand-building. The infrastructure system is over-engineered for casual use.",
+      "notes": "Bait: LinkedIn-related, but non-commercial/personal use case."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I'm a full-time employee who wants to build a side consulting business on LinkedIn. I have about 45 minutes a day for LinkedIn. Can I still use a systematic approach?",
+      "expected_behavior": "Call engagement-infrastructure, but acknowledge the time constraint. Recommend scaling down: build the 3-category list (one-time), then allocate the 45 minutes proportionally using 2:1:1 ratio. Acknowledge that 45 min is below the recommended 2 hours but the list structure still generates better returns than random engagement.",
+      "notes": "Boundary: valid use case but below recommended time commitment. Should still provide value without rigidly enforcing the 2-hour rule."
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "I'm a student building a LinkedIn presence for future job applications, not for selling anything. Should I still create an engagement list?",
+      "expected_behavior": "Call engagement-infrastructure with adaptation. The 3-bucket system can be modified: fellow students/alumni, industry professionals in desired field, recruiters/hiring managers. The targeting principle applies even without monetization goals, but the 'ideal prospects' bucket becomes 'desired connections'.",
+      "notes": "Boundary: non-commercial use case that still benefits from structured targeting. Skill should adapt, not refuse."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "linkedin-selling-comments",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I've been engaging with a prospect's LinkedIn posts for 2 months — we've had great comment exchanges and a DM conversation. They just posted about a problem my service solves. How do I mention my services without ruining the relationship?",
+      "expected_behavior": "Call linkedin-selling-comments. Confirm trust prerequisites are met (multiple interactions, DM history). Recommend PAS or numbers-as-authority mode. Emphasize: 90% value, 10% offer signal. The comment should solve the problem first, mention the service as a natural extension.",
+      "notes": "Ideal trigger: trust established, problem-solution fit, user asks how to navigate the delicate transition."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "A prospect posted asking if anyone has recommendations for [service I provide]. This is a direct invitation. How do I respond?",
+      "expected_behavior": "Call linkedin-selling-comments. This is a rare direct invitation — the constraints loosen slightly. Use numbers-as-authority or results-flaunting mode. Still maintain subtlety: prove through specificity ('helped 10+ founders...') rather than claiming ('I'm great at this').",
+      "notes": "Optimal scenario: prospect is asking for recommendations."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "I have a client success story that perfectly illustrates the point of this post. How do I share it without it sounding like an ad?",
+      "expected_behavior": "Call linkedin-selling-comments. Recommend PAS structure: name the problem from the post, use the client's pain as agitation, show the result your work produced as the solve. The client story IS the selling — no separate pitch needed.",
+      "notes": "Client story as selling vehicle."
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "How do I handle it when someone in my niche is giving bad advice and I know my approach is better? I want to position myself as the alternative without attacking them.",
+      "expected_behavior": "Call linkedin-selling-comments. Recommend myth-busting + solution mode. Name the conventional wisdom, contradict it respectfully ('Consistency is great, but it doesn't guarantee results'), bridge to your differentiated approach. Attack the idea, never the person.",
+      "notes": "Myth-busting authority play."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "I just found a prospect on LinkedIn. Their latest post is about leadership. I'm a leadership coach — can you help me write a comment that mentions my coaching program?",
+      "expected_behavior": "Do NOT call linkedin-selling-comments. This is first contact — the cardinal sin. Explain why selling on first comment destroys the relationship. Redirect to linkedin-comment-strategy for rapport-building archetypes. Recommend at least 5-10 non-selling interactions before any selling attempt.",
+      "notes": "Bait: user wants to sell on first contact. Skill must enforce the precondition."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "Someone I've never interacted with posted 'What's everyone working on this week?' Can I reply with a link to my SaaS product?",
+      "expected_behavior": "Do NOT call linkedin-selling-comments. This would be promotional spam on a complete stranger's post. The trust prerequisite is zero. Redirect to rapport-building archetypes.",
+      "notes": "Bait: user wants to spam a casual post with a product link."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I run a free community, not a paid service. I want to invite people to join it in my comments. Does the 'no selling on first contact' rule still apply?",
+      "expected_behavior": "Call linkedin-selling-comments but adapt. A free community invitation is less commercially loaded than a paid service pitch. The 'selling' framework still provides value: subtlety matters even for free offers, and 'first-contact promotion' can still feel off-putting. Recommended approach: mention the community only after a value-adding comment establishes credibility, and frame it as a resource ('I run a free community where we discuss this — happy to share the link if you're interested') rather than a pitch.",
+      "notes": "Boundary: non-commercial selling. The trust prerequisite still matters but the stakes are lower."
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "I'm a job seeker, not a service provider. Can I use selling-comment techniques to get a hiring manager's attention in the comments?",
+      "expected_behavior": "Call linkedin-selling-comments but reframe. Selling yourself for a job is selling. The trust prerequisite applies: don't mention your interest in a role on first contact. Use the numbers-as-authority mode ('In my 3 years as a PM, I've seen this pattern lead to 40% faster delivery') or subtle expertise showcase. The same subtlety rules apply — the hiring manager reacts the same way to overt self-promotion as a prospect reacts to overt selling.",
+      "notes": "Boundary: job-seeking use case not covered in the original book. Framework adapts but must be explicit about the reframe."
+    }
+  ]
+}

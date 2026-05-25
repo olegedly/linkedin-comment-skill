@@ -1,0 +1,62 @@
+{
+  "skill": "linkedin-visual-comment-system",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I have a personal brand with defined colors (navy and gold). How do I make my LinkedIn comments visually stand out?",
+      "expected_behavior": "Call linkedin-visual-comment-system. User has the prerequisite (defined brand colors). Guide through the 3-layer system: production workflow (weekend batching), design constraints (1080×1080px, 2 colors only, light bg + dark elements, username watermark), and visual archetypes. Emphasize: build once, deploy repeatedly.",
+      "notes": "Ideal trigger: defined brand + desire for visual differentiation."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "I tried adding images to my LinkedIn comments but I kept giving up because designing one for each post takes too long. Is there a faster way?",
+      "expected_behavior": "Call linkedin-visual-comment-system. Diagnose: user is creating visuals in real-time, which is unsustainable. Explain the production system: categorize 30-40 posts into 8-10 categories, create one template per category, build a pre-made folder, deploy by selection. The upfront investment makes ongoing visual commenting trivial.",
+      "notes": "User experiencing the exact failure mode the system solves."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "How do I design visuals for LinkedIn comments? What size and colors should I use?",
+      "expected_behavior": "Call linkedin-visual-comment-system. Provide the design constraint set: 1080×1080px, 2 brand colors (primary=background, secondary=text/graphics), lighter bg + darker elements, username watermark, red/green only for comparisons, minimal elements.",
+      "notes": "Direct design specification request."
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "I want my LinkedIn comments to be instantly recognizable as mine, even before someone reads my name.",
+      "expected_behavior": "Call linkedin-visual-comment-system. Explain that the 2-color constraint system creates instant visual recognition. Consistent deployment of one visual per text comment builds cumulative brand presence. The visual becomes a signature as recognizable as a logo.",
+      "notes": "Brand recognition use case."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "How do I make my Instagram Stories more visually engaging?",
+      "expected_behavior": "Do NOT call linkedin-visual-comment-system. This is about Instagram Stories, not LinkedIn comment visuals. Different platform, different format.",
+      "notes": "Bait: visual design question, wrong platform."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "I don't have brand colors yet. Should I use red and blue for my LinkedIn comment visuals?",
+      "expected_behavior": "Do NOT call linkedin-visual-comment-system as primary. Acknowledge the user lacks the prerequisite (brand identity). Recommend establishing brand colors before the visual system. Without brand colors, visual comments won't build recognition — they'll just be generic graphics.",
+      "notes": "Bait: user lacks brand identity prerequisite. System depends on defined colors."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I'm a financial advisor — my industry is very conservative. Would visual comments with graphics make me look unprofessional?",
+      "expected_behavior": "Call linkedin-visual-comment-system but adapt. In conservative industries, dial back visual intensity: use only comparison and single-message archetypes, avoid quirky/fun designs. The design constraint (minimal elements, clean, professional) still applies and actually fits conservative aesthetics well. The system works; the visual archetype selection and design tone must match industry norms.",
+      "notes": "Boundary: conservative industry norms. Skill should adapt archetype selection and design tone."
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "LinkedIn removed the image-in-comments feature. How do I adapt my visual commenting strategy?",
+      "expected_behavior": "Acknowledge the feature dependency. Without image-in-comments, the visual system can't deploy. Adapt: the categorization system (40→8 post categories) still has value — it can inform which emojis, symbols, and text structures you use per category. But the core skill is temporarily inoperable without platform support. Recommend monitoring for feature return.",
+      "notes": "Boundary: platform feature removal. Skill has a hard dependency on LinkedIn's image-in-comments feature."
+    }
+  ]
+}

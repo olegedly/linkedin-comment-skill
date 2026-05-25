@@ -1,0 +1,62 @@
+{
+  "skill": "linkedin-comment-strategy",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I see a post from a potential client I've never interacted with. I want to leave a comment but I don't want to come across as salesy. What should I write?",
+      "expected_behavior": "Call linkedin-comment-strategy. Identify: first contact with ideal prospect. Recommend rapport-building archetypes: one-liner, two-liner, or question comment. Explicitly warn against selling-comment on first contact. Enforce the 'agree with author + stay relevant' constraints.",
+      "notes": "Classic first-contact strategy decision."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "I've been commenting on a prospect's LinkedIn posts for a few weeks with thoughtful value-adds and they've started replying. When is it okay to mention my consulting services?",
+      "expected_behavior": "Call linkedin-comment-strategy. Confirm: trust is established (multiple interactions, author replies). Escalate to selling-comment archetype. Recommend subtle expertise showcase or numbers-as-authority mode rather than direct offer mention. Advise the comment should be 90% value, 10% offer signal.",
+      "notes": "Progression decision — when to escalate from rapport to revenue."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "I never know what kind of comment to leave. Sometimes I write stories, sometimes I just say 'great post.' I want a system for deciding.",
+      "expected_behavior": "Call linkedin-comment-strategy. Present the archetype progression and the two-variable decision framework: relationship stage + goal → archetype. Explain the rapport-to-revenue progression.",
+      "notes": "Direct ask for decision framework."
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "I always leave value-adding comments (tips and frameworks) but people rarely respond. Should I switch to a different type?",
+      "expected_behavior": "Call linkedin-comment-strategy. Diagnose: over-reliance on one archetype. Value-adding comments build authority but don't spark conversation. Recommend alternating with question comments and story comments to add relationship and personality dimensions.",
+      "notes": "Plateau diagnosis — user stuck in one archetype."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "Write me a comment for this LinkedIn post about AI in healthcare.",
+      "expected_behavior": "The strategy skill may help choose the archetype, but the primary need is content generation. Strategy would only identify the right archetype; the user still needs the archetype execution skills. The full answer requires strategy + archetype skill.",
+      "notes": "Bait: content generation request that exceeds strategy's scope. Strategy should contribute but not claim to write the comment."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "How do I get more followers on Instagram?",
+      "expected_behavior": "Do NOT call linkedin-comment-strategy. This is about Instagram, not LinkedIn. The archetype system is LinkedIn-specific.",
+      "notes": "Bait: engagement question for wrong platform."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I disagree with a post from someone in my industry — they're spreading bad advice. Should I comment to correct them?",
+      "expected_behavior": "Call linkedin-comment-strategy but flag the constraint violation. The skill's meta-rule is 'agree with the author.' A correction comment violates this. Offer alternatives: (1) post your own counterpoint, (2) ask a question that gently surfaces the disagreement, (3) privately message the author. Acknowledge this is a limitation of the framework — it's designed for relationship-building, not debate.",
+      "notes": "Boundary: framework says 'agree with author' but sometimes disagreement is warranted. Skill should acknowledge the tension."
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "I've been interacting with someone for months — we've had coffee calls, DM conversations, and comment exchanges. But now I'm considering hiring them, not selling to them. What archetype should I use on their posts?",
+      "expected_behavior": "Call linkedin-comment-strategy but adapt: the rapport-to-revenue progression is designed for seller-to-buyer relationships. Here the relationship has inverted. Recommend treating them as a peer (fellow creator bucket) — use story comments, value-adding comments, and genuine questions. The framework still works if you reclassify the relationship stage.",
+      "notes": "Boundary: relationship type doesn't match the seller-buyer assumption. Strategy should adapt the framework."
+    }
+  ]
+}

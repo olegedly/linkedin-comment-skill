@@ -1,0 +1,62 @@
+{
+  "skill": "comment-formatting",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I leave thoughtful comments on LinkedIn but almost nobody engages with them. My comments are usually 3-4 sentences in paragraph form. What am I doing wrong?",
+      "expected_behavior": "Call comment-formatting. Diagnose: paragraph format is the problem. Apply 6-rule formatting protocol: break into single lines, add numbers/symbols, use formal emojis, write in twos/threes, create lists, no paragraph blocks.",
+      "notes": "Classic paragraph-format problem — exactly what the skill addresses."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "How should I format my LinkedIn comments to make them look more professional? My comments look messy.",
+      "expected_behavior": "Call comment-formatting. Walk through all 6 rules with before/after examples. Emphasize that format determines whether content gets read at all.",
+      "notes": "Direct ask about formatting — unambiguous trigger."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "I'm about to leave a comment on a LinkedIn post and I want it to actually get read. Any last-minute tips?",
+      "expected_behavior": "Call comment-formatting. Quick pre-post checklist: break paragraphs, add 1-2 symbols, 1 emoji max, write in twos/threes, use list format if >2 points, 3-second scan test.",
+      "notes": "Pre-posting checklist scenario."
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "Why do some LinkedIn comments get tons of engagement when they say basically the same thing my comments say?",
+      "expected_behavior": "Call comment-formatting. Explain that identical insight with different formatting performs differently because format is the gatekeeper. Provide formatting transformation example.",
+      "notes": "User noticing the format gap but not naming it."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "What's the ideal length for a tweet?",
+      "expected_behavior": "Do NOT call comment-formatting. This is about Twitter/X character limits, not LinkedIn comment formatting rules.",
+      "notes": "Bait: formatting question, but wrong platform."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "I need to improve the visual design of my LinkedIn posts. Should I use more images?",
+      "expected_behavior": "Do NOT call comment-formatting. This is about post design, not comment formatting. The 6-rule protocol is for comment text structure, not visual post design.",
+      "notes": "Bait: LinkedIn formatting question, but about posts, not comments."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "My LinkedIn comments are getting good engagement but I'm in a very formal industry (corporate law). Are emojis and symbols still appropriate?",
+      "expected_behavior": "Call comment-formatting but adapt. The formatting rules are universal, but palette adapts to industry. Formal emojis can be stripped entirely; symbols (→) and numbers still work. List structure and breaking paragraphs remain essential. The spirit of the rules (scannability) matters more than the letter (emoji count).",
+      "notes": "Boundary: industry norms may restrict some formatting elements. Skill should adapt, not rigidly enforce."
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "I want to leave a very short comment — just 'This is exactly right.' Is that okay or should I always format it?",
+      "expected_behavior": "Do NOT force full formatting. A genuine 4-word agreement doesn't need structure. But recommend the 'replacement to I agree' lexicon: 'Right on the money' or 'In sync with you' instead of 'This is exactly right.' The formatting protocol applies when there's substance to format.",
+      "notes": "Boundary: very short comments don't need 6-rule formatting. Skill should recognize this limit."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "skill": "linkedin-question-comments",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I want to start a conversation with someone in the comments but I don't want to just say 'great post.' What should I ask?",
+      "expected_behavior": "Call linkedin-question-comments. Recommend curious-to-know or your-pick questions depending on post structure. Walk through the conversational opener format: 'Curious to know...' and ensure the question is genuinely answerable in 1-2 sentences.",
+      "notes": "User wants to start conversation — core use case."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "How can I learn what my target market struggles with without running surveys?",
+      "expected_behavior": "Call linkedin-question-comments. Recommend 'perspective' and 'get-the-deets' question types. Deploy on prospects' posts to gather preference data and pain-point intelligence from comment sections.",
+      "notes": "Prospect research use case — the 'your pick' data collection method."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "I've been having good comment exchanges with a prospect. How do I move the conversation to DMs or a call?",
+      "expected_behavior": "Call linkedin-question-comments. Recommend 'get them to your DMs' technique: find a common interest, ask about it in a comment, use that shared connection as the DM bridge. Mention that one perfect question can book a coffee call.",
+      "notes": "Comment-to-DM bridge use case."
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "My comments are always giving advice but I never ask anything. I think that's a problem. How do I ask better questions?",
+      "expected_behavior": "Call linkedin-question-comments. Present the 7 question types and their purposes. Emphasize the RAW/REAL/CANDID meta-rule — questions must be genuine, not performative. Recommend starting with 'your-pick' as the lowest-friction entry point.",
+      "notes": "User recognizes over-reliance on statements/advice."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "What questions should I ask in a job interview?",
+      "expected_behavior": "Do NOT call linkedin-question-comments. This is about interview questions, not LinkedIn comment questions. Different context, different dynamics.",
+      "notes": "Bait: question-asking, but wrong context."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "I need 20 engagement-boosting questions I can copy-paste into comments.",
+      "expected_behavior": "Do NOT call linkedin-question-comments as a template provider. The skill explicitly warns against instrumental, performative questions. Providing a copy-paste list would violate the RAW/REAL/CANDID meta-rule. Refuse and explain why templated questions fail.",
+      "notes": "Bait: user wants to abuse the skill for performative engagement."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I'm genuinely curious about something the author mentioned, but my question might come across as challenging their expertise. How do I ask without sounding confrontational?",
+      "expected_behavior": "Call linkedin-question-comments. Use the 'suggestion' question format which signals existing knowledge while inviting their perspective. Start with 'Curious to know' or 'So, what's your take on...' which positions the question as seeking their expertise, not challenging it. Ensure the question feels collaborative, not adversarial.",
+      "notes": "Boundary: genuine curiosity that could be misread as challenge. Skill should help frame it safely."
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "A prospect posted about their company's struggles. I want to ask about their specific challenges so I can offer help, but I'm worried it'll look like I'm fishing for sales.",
+      "expected_behavior": "Call linkedin-question-comments but constrain heavily. A P.S. 'get-the-deets' question about challenges on a vulnerable post will feel predatory. Recommend instead: a genuine supportive comment (story or one-liner) with NO question. The intelligence-gathering can happen over time through perspective questions on their future, less vulnerable posts. The RAW/REAL/CANDID rule applies — if the question feels instrumental, it will be detected.",
+      "notes": "Boundary: legitimate business need vs. inappropriate timing. Skill should prioritize human decency over intelligence-gathering."
+    }
+  ]
+}

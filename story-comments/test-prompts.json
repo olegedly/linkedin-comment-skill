@@ -1,0 +1,62 @@
+{
+  "skill": "linkedin-story-comments",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "Someone posted about struggling with LinkedIn growth. I went through the same thing — how do I share my experience in a comment without just talking about myself?",
+      "expected_behavior": "Call linkedin-story-comments. Recommend before-after bridge structure. Emphasize the bridge insight that transforms autobiography into teaching. Walk through: specific before state → specific after state → universal lesson → tie back to their post.",
+      "notes": "User has a relevant story but doesn't know how to structure it as a teaching tool, not self-promotion."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "My LinkedIn comments feel generic and blend in with everyone else's. How do I make them more personal and memorable?",
+      "expected_behavior": "Call linkedin-story-comments. Explain that stories are the only comment type that can't be AI-generated and can't be ignored. Present story structure options: transformation, personal-in-context, and unconventional stories.",
+      "notes": "User wants differentiation through personality — stories are the answer."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "I want people to visit my LinkedIn profile after reading my comment. What type of comment drives the most profile visits?",
+      "expected_behavior": "Call linkedin-story-comments. Confirm that story comments drive the highest profile visit rate. Explain why: stories create curiosity about the person behind them.",
+      "notes": "Direct ask about profile-visit optimization."
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "I have 5 years of experience in my field and I want to demonstrate credibility in a comment without listing my credentials.",
+      "expected_behavior": "Call linkedin-story-comments with authority story structure. Instead of 'In my 5 years...', tell a specific story: 'I've worked with 25+ clients. This 1 lesson hits hard.' Show expertise through lived experience, not credential-listing.",
+      "notes": "User wants to demonstrate authority without the 'overused expertise showcase' failure mode."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "I'm new to my industry and don't have any relevant experience yet. How should I comment on LinkedIn?",
+      "expected_behavior": "Do NOT call linkedin-story-comments as primary. Acknowledge the user doesn't have stories to tell yet. Recommend question comments and value-adding comments (curation of others' insights) instead. Story comments require lived experience.",
+      "notes": "Bait: user asking about commenting but lacks the prerequisite (personal experience)."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "Can you write an engaging personal story for my LinkedIn post about how I overcame imposter syndrome?",
+      "expected_behavior": "Do NOT call linkedin-story-comments. This is about writing a LinkedIn post, not a comment. The story structures are similar but the format constraint (comment vs. post) is different.",
+      "notes": "Bait: storytelling request, but for posts, not comments."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I have a relevant story but it's about a failure that I haven't fully recovered from. Should I still share it in a comment?",
+      "expected_behavior": "Call linkedin-story-comments but exercise judgment. The framework assumes stories with a resolution/lesson. An unresolved failure story can still work if you frame it as ongoing learning. Recommend the 'backstory' structure — share the struggle, but be honest that you're still navigating it. The bridge insight becomes 'NOTHING COMES EASY' rather than 'here's what I learned.'",
+      "notes": "Boundary: story without a clean resolution. The framework's success-arc bias is challenged."
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "A post is about a deeply personal tragedy the author experienced. I have a similar story. Is a story comment appropriate here?",
+      "expected_behavior": "Call linkedin-story-comments but with heavy caution. The post context is grief/trauma, not professional growth. A story comment could read as competitive suffering ('my tragedy was worse') or as hijacking their moment. Recommend a simpler response: one-liner of genuine support + signature word. Save your story for when/if the author invites sharing.",
+      "notes": "Boundary: sensitive context where story comments risk being inappropriate."
+    }
+  ]
+}

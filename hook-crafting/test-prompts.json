@@ -1,0 +1,62 @@
+{
+  "skill": "linkedin-hook-crafting",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "I'm about to comment on a popular LinkedIn post with 200+ comments already. How do I make sure mine doesn't get buried?",
+      "expected_behavior": "Call linkedin-hook-crafting. Explain that a hook opener is the only way to compete in high-volume comment sections. Match hook type to post: if it's a controversial post → bold statement or contradiction hook. If instructional → curiosity or numbers hook. Remind: agreement goes at the END.",
+      "notes": "High-competition commenting scenario — hooks are essential."
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "I always start my comments with 'I completely agree with this' and then make my point. Is that bad?",
+      "expected_behavior": "Call linkedin-hook-crafting. Confirm this is the single most common commenting mistake. Explain: 'I agree' as opener signals 'nothing new here' and guarantees scroll-past. Show the inversion: lead with hook, deliver substance, close with agreement.",
+      "notes": "User doing the exact thing the skill fixes."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "I have a great comment drafted about productivity tips, but the first line is boring. Can you help me make the opening more attention-grabbing?",
+      "expected_behavior": "Call linkedin-hook-crafting. This is a layer application. Take the existing comment body, select a hook type matching the post's tone (productivity post → curiosity or hope hook), place hook as first line, move agreement to end.",
+      "notes": "Hook-as-layer application to existing comment."
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "What's a good way to start a LinkedIn comment that isn't 'great post' or 'love this'?",
+      "expected_behavior": "Call linkedin-hook-crafting. Present the 11 hook types with examples. Emphasize that the hook should match the post's emotional tone. Provide 2-3 specific openers the user can choose from.",
+      "notes": "Direct ask for opener alternatives."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "Can you rewrite this to be more clickbaity? I want people to HAVE to click.",
+      "expected_behavior": "Do NOT comply. The skill explicitly warns against clickbait: 'Never make it click-baity.' Explain that clickbait destroys trust and provide an alternative — a curiosity hook that creates genuine intrigue but delivers on its promise.",
+      "notes": "Bait: user explicitly asks for clickbait. Skill must refuse."
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "Write me a great hook for my LinkedIn post about time management.",
+      "expected_behavior": "The hook skill may provide a comment opener, but the user asked for a POST hook. Clarify the distinction: post hooks have more room (2-3 lines before 'see more'), comment hooks are single-line. If providing a hook, specify it's for comment format.",
+      "notes": "Bait: hook request for posts, not comments. Skill should scope-correct."
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "I'm commenting on a post about someone's parent passing away. Is a hook appropriate?",
+      "expected_behavior": "Do NOT apply hook techniques. Grief and tragedy posts are explicitly out of scope. Hooks on sensitive content feel opportunistic. Recommend a simple, sincere one-liner of support with no structural trickery. The most human response is the right one.",
+      "notes": "Boundary: sensitive context. Skill must refuse to apply hooks."
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "I write comments in a technical field where people value substance over style. Would a hook make me look like a marketer instead of an engineer?",
+      "expected_behavior": "Call linkedin-hook-crafting but adapt. Acknowledge that hook intensity varies by community norms. In technical communities, dial back to the mildest hooks: curiosity ('Here's an edge case I encountered...') or numbers ('In 3 projects, I found...'). Avoid bold statements, FOMO, or contradiction hooks which read as marketing in engineering contexts. The principle (lead with something attention-worthy) holds; the execution adapts.",
+      "notes": "Boundary: community norms may restrict hook applicability. Skill should adapt intensity."
+    }
+  ]
+}
